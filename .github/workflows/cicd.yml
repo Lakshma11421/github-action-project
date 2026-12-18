@@ -34,12 +34,12 @@ jobs:
     name: deploy
     needs: test
     runs-on: ubuntu-latest
-    if: github.ref== 'refs/head/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     steps:
       - name: step1 
-        run: "starting deployment"
+        run: echo "starting deployment"
       - name: step2 
-        run: "completed deploymnet"
+        run: echo "completed deploymnet"
         
 
 
