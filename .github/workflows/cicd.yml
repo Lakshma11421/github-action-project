@@ -1,1 +1,11 @@
+name: cicd pipeline
 
+on:
+  push: 
+    branches: ["main"]
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    
+    
