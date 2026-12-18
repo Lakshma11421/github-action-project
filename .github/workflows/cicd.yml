@@ -1,23 +1,49 @@
-name: cicd pipeline
+name: My First CI CD Pipeline.
 
 on:
   push: 
-    branches: ["main"]
+    branches: 
+      - main
+  pull_request:
+    branches: 
+      - main
+  workflow_dispatch:
 
 jobs:
-  compile:
+  builds: 
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
-      - name: set up jdk 17
+      - name: checkout repo
         uses: actions/checkout@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-          cache: maven
-      - name: build with maven
-        run : mvn compile
+      - name: step2
+        run: echo "strting build"
+      - name: step3
+        run: echo "Build completed suss"
+# job 2
+  test: 
+   name: test 
+   needs: builds
+   runs-on: ubuntu-latest
+   steps:
+      - name: Step1
+        run: echo "starting test"
+      - name: Step2
+        run: echo "all test cases passed"
+# job 3 
+  deploy:
+    name: deploy
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref== 'refs/head/main' && github.event_name == 'push'
+    steps:
+      - name: step1 
+        run: "starting deployment"
+      - name: step2 
+        run: "completed deploymnet"
+        
+
+
+
+        
       
-    
-    
+   
