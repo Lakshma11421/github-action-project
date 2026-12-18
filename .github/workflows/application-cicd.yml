@@ -1,0 +1,82 @@
+name: sample cicd flow
+
+on: 
+  push:
+    branches:
+    - develop
+    - main
+  pull_request:
+    branches:
+    - main 
+  workflow_dispatch:
+
+env:
+  APP_NAME: payment-service
+  AWS_REGION: ap-south-1
+  BUILD_VERSION: '1.0.0'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: checkout the repo
+      uses: actions/checkout@v4
+    - name: start build and create the build file
+      run: |
+        echo "Starting Application Build"
+        echo "Application: $APP_NAME"
+        echo "Version: $BUILD_VERSION"
+        echo "Application: $APP_NAME, Version: $BUILD_VERSION" > build.txt
+    - name: upload build artifcat
+      uses: actions/upload-artifact@v4
+      with:
+        name : application-build
+        path: build.txt
+    - name: complete build 
+      run: echo "build completed"
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: application-build
+      - name: Display build info and run tests
+        run: |
+          cat build.txt
+          echo "Running unit testes"
+          echo "All testes passed"
+  
+  deploy-dev:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    environment: development
+    steps:
+      - name : Deploy to development
+        run: |
+          echo "Deploying Application to Development"
+          echo "Development Deployment Successful"
+  deploy-prod:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment: production
+    steps:
+      - name : Deploy to prod
+        run: |
+          echo "Deploying Application to Prodcution"
+          echo "Production Deployment Successful"  
+      
+    
+
+      
+  
+
+
+
+
+
+
